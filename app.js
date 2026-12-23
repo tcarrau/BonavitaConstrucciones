@@ -165,7 +165,10 @@ if (quoteForm && formFeedback) {
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
     formFeedback.textContent = '';
     formFeedback.className = 'form-feedback';
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    const openedWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!openedWindow) {
+      window.location.href = whatsappUrl;
+    }
   });
 
   quoteForm.querySelectorAll('input, select, textarea').forEach((field) => {
@@ -470,6 +473,20 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
       updateLightbox(lightboxIndex - 1);
     } else if (event.key === 'ArrowRight') {
       updateLightbox(lightboxIndex + 1);
+    } else if (event.key === 'Tab') {
+      const focusables = Array.from(
+        lightbox.querySelectorAll('button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !lightbox.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !lightbox.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 
