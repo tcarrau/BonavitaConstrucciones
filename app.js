@@ -123,8 +123,8 @@ if (quoteForm && formFeedback) {
     lines.push(`- Proyecto: ${mensajeInput.value.trim()}`);
 
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-    formFeedback.textContent = 'Consulta lista. Abriendo WhatsApp con Felipe Bonavita...';
-    formFeedback.className = 'form-feedback is-success';
+    formFeedback.textContent = '';
+    formFeedback.className = 'form-feedback';
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
 
