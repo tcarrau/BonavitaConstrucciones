@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="Logos/favicon.png">
+  <link rel="apple-touch-icon" href="Logos/favicon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="portafolio">
@@ -70,7 +72,6 @@
         <div class="container">
           <div class="section-header">
             <div class="section-heading-group">
-              <p class="page-kicker">Portafolio de obras</p>
               <h1 id="portfolio-page-title" class="page-title">Carpetas de proyectos</h1>
               <p class="page-lead">
                 Seleccioná una ubicación para abrir su carpeta completa con todas las fotografías y videos disponibles de obra.
@@ -108,19 +109,10 @@
       <div class="container folder-body">
         <div class="folder-intro-grid">
           <div>
-            <p class="page-kicker" id="folder-category"></p>
             <h1 id="folder-title" class="page-title"></h1>
             <p class="folder-description" id="folder-description"></p>
           </div>
           <dl class="folder-specs" id="folder-specs"></dl>
-        </div>
-
-        <div class="folder-media-toolbar">
-          <div class="folder-media-filters" role="group" aria-label="Filtrar archivos de la carpeta">
-            <button class="filter-btn is-active" type="button" data-media-filter="all" aria-pressed="true">Todo</button>
-            <button class="filter-btn" type="button" data-media-filter="image" aria-pressed="false">Fotos</button>
-            <button class="filter-btn" type="button" data-media-filter="video" aria-pressed="false">Videos</button>
-          </div>
         </div>
 
         <div class="folder-media-grid" id="folder-media-grid"></div>
@@ -172,19 +164,6 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <img
-            class="footer-logo"
-            src="Logos/Bonavita_Construcciones.png"
-            alt="Bonavita Construcciones"
-            width="148"
-            height="44"
-          >
-          <p class="footer-tagline">
-            Arquitectura, obra civil, galpones de gran luz y carpintería estructural en Uruguay.
-          </p>
-        </div>
-
         <div class="footer-col">
           <h3>Navegación</h3>
           <ul>
@@ -211,6 +190,17 @@
             <li>Montevideo, Canelones y todo el país</li>
             <li>Dirección: Felipe Bonavita</li>
           </ul>
+        </div>
+
+        <div class="footer-mark-col">
+          <img
+            class="footer-mark"
+            src="Logos/Bonavita_Construcciones_Ilustracio%CC%81n.png"
+            alt="Emblema Bonavita Construcciones"
+            width="96"
+            height="96"
+            loading="lazy"
+          >
         </div>
       </div>
 

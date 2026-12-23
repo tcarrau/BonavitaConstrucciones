@@ -8,11 +8,7 @@ const PROJECTS = window.BONAVITA_PROJECTS || [];
 
 function countMedia(project) {
   const images = project.media.filter((item) => item.type === 'image').length;
-  const videos = project.media.filter((item) => item.type === 'video').length;
-  const parts = [`${images} fotos`];
-  if (videos === 1) parts.push('1 video');
-  if (videos > 1) parts.push(`${videos} videos`);
-  return parts.join(' / ');
+  return `${images} fotos`;
 }
 
 /* ==========================================================================
@@ -162,10 +158,8 @@ const foldersGrid = document.getElementById('folders-grid');
 
 if (portfolioIndexView && folderDetailView && foldersGrid) {
   const categoryFilterButtons = portfolioIndexView.querySelectorAll('[data-filter]');
-  const mediaFilterButtons = folderDetailView.querySelectorAll('[data-media-filter]');
   const backToFoldersBtn = document.getElementById('back-to-folders');
 
-  const folderCategoryEl = document.getElementById('folder-category');
   const folderTitleEl = document.getElementById('folder-title');
   const folderDescriptionEl = document.getElementById('folder-description');
   const folderSpecsEl = document.getElementById('folder-specs');
@@ -180,7 +174,6 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
   const lightboxNext = document.getElementById('lightbox-next');
 
   let currentProject = null;
-  let currentMediaFilter = 'all';
   let currentImages = [];
   let lightboxSlides = [];
   let lightboxIndex = 0;
@@ -230,36 +223,17 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
     });
   }
 
-  function renderFolderMedia(project, mediaType = 'all') {
-    const items = mediaType === 'all'
-      ? project.media
-      : project.media.filter((item) => item.type === mediaType);
-
+  function renderFolderMedia(project) {
     currentImages = project.media.filter((item) => item.type === 'image');
 
-    if (items.length === 0) {
-      folderMediaGrid.innerHTML = '<p class="section-intro">No hay archivos de este tipo en esta carpeta.</p>';
+    if (currentImages.length === 0) {
+      folderMediaGrid.innerHTML = '<p class="section-intro">No hay fotos disponibles en esta carpeta.</p>';
       return;
     }
 
-    folderMediaGrid.innerHTML = items
-      .map((item) => {
-        if (item.type === 'video') {
-          return `
-            <figure class="media-tile media-tile-video">
-              <video controls playsinline preload="metadata" src="${item.src}">
-                Tu navegador no soporta la reproducción directa de este video.
-              </video>
-              <figcaption>
-                <span>${item.label}</span>
-                <span class="video-badge">VIDEO</span>
-              </figcaption>
-            </figure>
-          `;
-        }
-
-        const imgIdx = currentImages.findIndex((img) => img.src === item.src);
-        return `
+    folderMediaGrid.innerHTML = currentImages
+      .map(
+        (item, imgIdx) => `
           <figure class="media-tile media-tile-photo">
             <button
               class="media-tile-image-btn"
@@ -273,8 +247,8 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
               </span>
             </button>
           </figure>
-        `;
-      })
+        `
+      )
       .join('');
 
     folderMediaGrid.querySelectorAll('[data-open-lightbox]').forEach((btn) => {
@@ -289,29 +263,14 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
     if (!project) return;
 
     currentProject = project;
-    currentMediaFilter = 'all';
 
-    mediaFilterButtons.forEach((btn) => {
-      const isAll = btn.dataset.mediaFilter === 'all';
-      btn.classList.toggle('is-active', isAll);
-      btn.setAttribute('aria-pressed', String(isAll));
-    });
-
-    const hasVideos = project.media.some((item) => item.type === 'video');
-    mediaFilterButtons.forEach((btn) => {
-      if (btn.dataset.mediaFilter === 'video') {
-        btn.hidden = !hasVideos;
-      }
-    });
-
-    folderCategoryEl.textContent = `${project.categoryLabel} / ${project.projectName}`;
     folderTitleEl.textContent = project.locationTitle;
     folderDescriptionEl.textContent = project.description;
     folderSpecsEl.innerHTML = project.specs
       .map((spec) => `<div><dt>${spec.label}</dt><dd>${spec.value}</dd></div>`)
       .join('');
 
-    renderFolderMedia(project, 'all');
+    renderFolderMedia(project);
 
     portfolioIndexView.hidden = true;
     folderDetailView.hidden = false;
@@ -436,19 +395,6 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
         btn.setAttribute('aria-pressed', String(active));
       });
       renderFolders(button.dataset.filter);
-    });
-  });
-
-  mediaFilterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      if (!currentProject) return;
-      currentMediaFilter = button.dataset.mediaFilter;
-      mediaFilterButtons.forEach((btn) => {
-        const active = btn === button;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
-      });
-      renderFolderMedia(currentProject, currentMediaFilter);
     });
   });
 
