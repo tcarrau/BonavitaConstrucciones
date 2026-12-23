@@ -18,6 +18,7 @@
 
   --accent-blue: #2059D6;
   --accent-blue-hover: #1847B3;
+  --accent-blue-on-dark: #60A5FA;
 
   --border-light: #D8D1C5;
   --border-dark: #282623;
@@ -1082,7 +1083,7 @@ textarea {
 }
 
 .gs-contact-item a:hover {
-  color: var(--accent-blue);
+  color: var(--accent-blue-on-dark);
 }
 
 .quote-form {
@@ -1254,7 +1255,7 @@ textarea {
 }
 
 .footer-col a:hover {
-  color: var(--accent-blue);
+  color: var(--accent-blue-on-dark);
 }
 
 .footer-bottom {

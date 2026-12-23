@@ -129,8 +129,17 @@ if (quoteForm && formFeedback) {
 
     const missingNombre = !nombreInput.value.trim();
     const missingMensaje = !mensajeInput.value.trim();
-    nombreInput.classList.toggle('is-invalid', missingNombre);
-    mensajeInput.classList.toggle('is-invalid', missingMensaje);
+    const setFieldInvalid = (field, isInvalid) => {
+      if (!field) return;
+      field.classList.toggle('is-invalid', isInvalid);
+      if (isInvalid) {
+        field.setAttribute('aria-invalid', 'true');
+      } else {
+        field.removeAttribute('aria-invalid');
+      }
+    };
+    setFieldInvalid(nombreInput, missingNombre);
+    setFieldInvalid(mensajeInput, missingMensaje);
 
     const metrosRaw = metrosInput?.value.trim() || '';
     let invalidMetros = false;
@@ -138,9 +147,7 @@ if (quoteForm && formFeedback) {
       const metrosVal = Number(metrosRaw);
       invalidMetros = !Number.isFinite(metrosVal) || metrosVal < 10 || metrosVal > 20000;
     }
-    if (metrosInput) {
-      metrosInput.classList.toggle('is-invalid', invalidMetros);
-    }
+    setFieldInvalid(metrosInput, invalidMetros);
 
     if (missingNombre || missingMensaje || invalidMetros) {
       let errorMsg = 'Completá tu nombre y contanos sobre tu proyecto para enviar la consulta.';
@@ -195,6 +202,7 @@ if (quoteForm && formFeedback) {
   quoteForm.querySelectorAll('input, select, textarea').forEach((field) => {
     field.addEventListener('input', () => {
       field.classList.remove('is-invalid');
+      field.removeAttribute('aria-invalid');
       if (formFeedback.classList.contains('is-error')) {
         formFeedback.textContent = '';
         formFeedback.className = 'form-feedback';
@@ -215,6 +223,7 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
   const categoryFilterButtons = portfolioIndexView.querySelectorAll('[data-filter]');
   const backToFoldersBtn = document.getElementById('back-to-folders');
 
+  const portfolioPageTitleEl = document.getElementById('portfolio-page-title');
   const folderTitleEl = document.getElementById('folder-title');
   const folderDescriptionEl = document.getElementById('folder-description');
   const folderSpecsEl = document.getElementById('folder-specs');
@@ -235,6 +244,7 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
   let lightboxSlides = [];
   let lightboxIndex = 0;
   let lastFocusedEl = null;
+  let lastFolderTriggerEl = null;
 
   function renderFolders(category = 'all') {
     const visible = category === 'all'
@@ -327,6 +337,7 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
     }
 
     currentProject = project;
+    lastFolderTriggerEl = document.activeElement;
 
     folderTitleEl.textContent = project.locationTitle;
     folderDescriptionEl.textContent = project.description;
@@ -359,6 +370,7 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
     }
 
     window.scrollTo({ top: 0, behavior: 'instant' });
+    folderTitleEl.focus({ preventScroll: true });
   }
 
   function closeFolder(updateUrl = false) {
@@ -373,6 +385,11 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
     }
 
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (lastFolderTriggerEl && portfolioIndexView.contains(lastFolderTriggerEl)) {
+      lastFolderTriggerEl.focus({ preventScroll: true });
+    } else if (portfolioPageTitleEl) {
+      portfolioPageTitleEl.focus({ preventScroll: true });
+    }
   }
 
   function applyLightboxClasses(index) {
