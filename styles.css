@@ -1180,6 +1180,7 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 22px;
+  scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
 .field-group {
