@@ -81,15 +81,13 @@ if (quoteForm && formFeedback) {
 
     const nombreInput = quoteForm.elements.nombre;
     const apellidoInput = quoteForm.elements.apellido;
-    const emailInput = quoteForm.elements.email;
-    const telefonoInput = quoteForm.elements.telefono;
     const rolInput = quoteForm.elements.rol;
     const tipoInput = quoteForm.elements.tipo;
     const metrosInput = quoteForm.elements.metros;
     const ubicacionInput = quoteForm.elements.ubicacion;
     const mensajeInput = quoteForm.elements.mensaje;
 
-    const requiredFields = [nombreInput, emailInput, telefonoInput, mensajeInput];
+    const requiredFields = [nombreInput, mensajeInput];
     let firstInvalid = null;
 
     requiredFields.forEach((field) => {
@@ -101,7 +99,7 @@ if (quoteForm && formFeedback) {
     });
 
     if (firstInvalid) {
-      formFeedback.textContent = 'Completá nombre, email, teléfono y detalles del proyecto para enviar tu consulta.';
+      formFeedback.textContent = 'Completá tu nombre y contanos sobre tu proyecto para enviar la consulta.';
       formFeedback.className = 'form-feedback is-error';
       firstInvalid.focus();
       return;
@@ -113,9 +111,7 @@ if (quoteForm && formFeedback) {
       'Hola Felipe, te escribo desde la web de Bonavita Construcciones:',
       `- Nombre: ${fullName}`,
       `- Perfil: ${rolInput?.value || 'Propietario'}`,
-      `- Tipo de proyecto: ${tipoInput?.value || 'Vivienda residencial'}`,
-      `- Teléfono: ${telefonoInput.value.trim()}`,
-      `- Email: ${emailInput.value.trim()}`
+      `- Tipo de proyecto: ${tipoInput?.value || 'Vivienda residencial'}`
     ];
 
     if (metrosInput?.value.trim()) {
