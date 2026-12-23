@@ -2064,9 +2064,25 @@ textarea {
   .hero-cover-copy,
   .folder-cover-trigger img,
   .media-tile-image-btn img,
-  .btn {
+  .home-folio-media img,
+  .btn,
+  .mobile-drawer,
+  .mobile-nav,
+  .mobile-nav a,
+  .menu-bars,
+  .menu-bars::before,
+  .menu-bars::after,
+  .service-row,
+  .service-name,
+  .service-detail,
+  .lightbox-slide {
     animation: none;
     transition: none;
+  }
+
+  .service-row:hover .service-name,
+  .service-row:hover .service-detail {
+    transform: none;
   }
 }
 
