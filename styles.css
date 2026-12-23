@@ -554,41 +554,7 @@ textarea {
   font-size: 15px;
   line-height: 1.65;
   color: var(--ink-secondary);
-}
-
-.identity-material-band {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: end;
-  margin-top: clamp(56px, 7vw, 96px);
-  padding-top: clamp(40px, 5vw, 64px);
-  border-top: 1px solid var(--border-light);
-}
-
-.identity-material-photo {
-  margin: 0;
-  overflow: hidden;
-  background-color: var(--bg-black);
-}
-
-.identity-material-photo img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.identity-material-note p {
-  margin: 0 0 28px;
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.015em;
-  color: var(--ink-dark);
-}
-
-.section-title {
+}.section-title {
   margin: 0 0 16px;
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 3.2vw, 2.85rem);
@@ -655,17 +621,7 @@ textarea {
 .service-row:hover .service-name,
 .service-row:hover .service-detail {
   transform: translateX(10px);
-}
-
-.service-code {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--accent-blue);
-}
-
-.service-name {
+}.service-name {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.3rem, 2.2vw, 1.85rem);
@@ -776,35 +732,14 @@ textarea {
   display: flex;
   justify-content: center;
   margin-top: clamp(44px, 5vw, 68px);
-}
-
-.home-folio-item {
-  grid-column: span 7;
-  display: flex;
-  flex-direction: column;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-light);
-}
-
-.home-folio-item.is-stepped {
-  grid-column: span 5;
-  margin-top: 56px;
-}
-
-.home-folio-media {
+}.home-folio-media {
   position: relative;
   display: block;
   overflow: hidden;
   background-color: var(--bg-black);
   aspect-ratio: 16 / 10;
   transform: translateZ(0);
-}
-
-.home-folio-item.is-stepped .home-folio-media {
-  aspect-ratio: 4 / 3;
-}
-
-.home-folio-media img {
+}.home-folio-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -855,41 +790,7 @@ textarea {
 .home-folio-info {
   display: flex;
   flex-direction: column;
-}
-
-.home-folio-top,
-.home-folio-meta-strip {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-
-.home-folio-meta-strip {
-  margin-top: 18px;
-}
-
-.home-folio-num {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent-blue);
-  font-variant-numeric: tabular-nums;
-}
-
-.home-folio-cat,
-.home-folio-count {
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
-.home-folio-count {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-}
-
-.home-folio-title {
+}.home-folio-title {
   margin: 0 0 12px;
   font-family: var(--font-display);
   font-size: clamp(1.45rem, 2.3vw, 2.1rem);
@@ -1326,23 +1227,7 @@ textarea {
   filter: brightness(0) invert(1);
   opacity: 0.92;
   display: block;
-}
-
-.footer-logo {
-  height: 30px;
-  width: auto;
-  filter: brightness(0) invert(1);
-  margin-bottom: 14px;
-}
-
-.footer-tagline {
-  margin: 0;
-  max-width: 30ch;
-  font-size: 14px;
-  color: var(--ink-on-dark-muted);
-}
-
-.footer-col h3 {
+}.footer-col h3 {
   margin: 0 0 16px;
   font-family: var(--font-body);
   font-size: 11px;
@@ -1391,19 +1276,7 @@ textarea {
   padding-block: clamp(52px, 6vw, 88px);
   background-color: var(--bg-offwhite);
   border-bottom: 1px solid var(--border-light);
-}
-
-.page-kicker {
-  margin: 0 0 12px;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-blue);
-}
-
-.page-title {
+}.page-title {
   margin: 0 0 14px;
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 4vw, 3.3rem);
@@ -1697,23 +1570,7 @@ textarea {
     opacity: 1;
     transform: none;
   }
-}
-
-.media-tile-video {
-  grid-column: span 2;
-  background-color: var(--bg-black);
-  border-color: var(--border-dark);
-  color: var(--ink-on-dark);
-}
-
-.media-tile-video video {
-  width: 100%;
-  max-height: 460px;
-  background-color: #000000;
-  display: block;
-}
-
-.media-tile figcaption {
+}.media-tile figcaption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1722,22 +1579,7 @@ textarea {
   font-size: 13px;
   color: var(--ink-muted);
   border-top: 1px solid var(--border-light);
-}
-
-.media-tile-video figcaption {
-  color: #D5CFC4;
-  border-top-color: var(--border-dark);
-}
-
-.video-badge {
-  padding: 2px 8px;
-  background-color: var(--accent-blue);
-  color: var(--ink-on-dark);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-/* Sobre Nosotros */
+}/* Sobre Nosotros */
 .builder-profile-section {
   padding-block: clamp(56px, 7vw, 96px);
 }
@@ -2096,11 +1938,10 @@ textarea {
   }
 
   .identity-columns,
-  .identity-material-band,
-  .services-header,
-  .get-started-grid,
-  .builder-grid,
-  .folder-intro-grid {
+.services-header,
+.get-started-grid,
+.builder-grid,
+.folder-intro-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2126,27 +1967,13 @@ textarea {
   .home-folio-lead.is-reversed .home-folio-media,
   .home-folio-lead.is-reversed .home-folio-info {
     order: initial;
-  }
-
-  .home-folio-item,
-  .home-folio-item.is-stepped {
-    grid-column: span 12;
-    margin-top: 0;
-  }
-
-  .folder-card {
+  }  .folder-card {
     grid-column: span 6;
   }
 
   .folder-media-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .media-tile-video {
-    grid-column: span 2;
-  }
-
-  .footer-grid {
+  }  .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2156,9 +1983,8 @@ textarea {
 }
 
 @media (max-width: 680px) {
-  .services-list,
   .form-row-two,
-  .footer-grid {
+.footer-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2168,13 +1994,7 @@ textarea {
 
   .folder-media-grid {
     grid-template-columns: 1fr;
-  }
-
-  .media-tile-video {
-    grid-column: span 1;
-  }
-
-  .lightbox-track {
+  }  .lightbox-track {
     padding-inline: calc(50% - 42%);
     gap: 12px;
   }
