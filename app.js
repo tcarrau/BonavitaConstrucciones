@@ -84,6 +84,16 @@ const quoteForm = document.getElementById('quote-form');
 const formFeedback = document.getElementById('form-feedback');
 
 if (quoteForm && formFeedback) {
+  const tipoParam = new URLSearchParams(window.location.search).get('tipo');
+  if (tipoParam && quoteForm.elements.tipo) {
+    const matchOption = Array.from(quoteForm.elements.tipo.options).find(
+      (opt) => opt.value === tipoParam
+    );
+    if (matchOption) {
+      quoteForm.elements.tipo.value = tipoParam;
+    }
+  }
+
   quoteForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -163,6 +173,8 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
   const folderDescriptionEl = document.getElementById('folder-description');
   const folderSpecsEl = document.getElementById('folder-specs');
   const folderMediaGrid = document.getElementById('folder-media-grid');
+  const folderCtaLink = document.getElementById('folder-cta-link');
+  const folderCtaText = document.getElementById('folder-cta-text');
 
   const lightbox = document.getElementById('photo-lightbox');
   const lightboxTrack = document.getElementById('lightbox-track');
@@ -268,6 +280,19 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
     folderSpecsEl.innerHTML = project.specs
       .map((spec) => `<div><dt>${spec.label}</dt><dd>${spec.value}</dd></div>`)
       .join('');
+
+    const quoteTypeByCategory = {
+      residencial: 'Vivienda residencial',
+      industrial: 'Galpón industrial',
+      otros: 'Pérgola / Carpintería exterior'
+    };
+    const mappedType = quoteTypeByCategory[project.category] || 'Vivienda residencial';
+    if (folderCtaLink) {
+      folderCtaLink.href = `index.html?tipo=${encodeURIComponent(mappedType)}#quote-form`;
+    }
+    if (folderCtaText) {
+      folderCtaText.textContent = `Contanos sobre tu proyecto de ${mappedType.toLowerCase()} y coordinamos un presupuesto directo con Felipe Bonavita.`;
+    }
 
     renderFolderMedia(project);
 

@@ -12,12 +12,12 @@
 
   --ink-dark: #111315;
   --ink-secondary: #4B525C;
-  --ink-muted: #6C7480;
+  --ink-muted: #5B6370;
   --ink-on-dark: #edf6f9;
   --ink-on-dark-muted: #B0B7C3;
 
-  --accent-blue: #2F6DF6;
-  --accent-blue-hover: #1E58DC;
+  --accent-blue: #2059D6;
+  --accent-blue-hover: #1847B3;
 
   --border-light: #cfe2ea;
   --border-dark: #252A33;
@@ -1553,6 +1553,40 @@ textarea {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+
+.folder-cta-band {
+  margin-top: clamp(44px, 6vw, 72px);
+  padding: clamp(28px, 4vw, 44px);
+  background-color: var(--bg-black);
+  color: var(--ink-on-dark);
+  border: 1px solid var(--border-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 36px;
+}
+
+.folder-cta-copy {
+  max-width: 54ch;
+}
+
+.folder-cta-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-on-dark);
+}
+
+.folder-cta-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-on-dark-muted);
 }
 
 .media-tile {
