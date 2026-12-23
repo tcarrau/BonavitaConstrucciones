@@ -1187,30 +1187,37 @@ textarea {
 .quote-form {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 26px;
+  padding: clamp(28px, 3.6vw, 44px);
+  background-color: rgba(11, 13, 16, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
 .field-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 .field-label {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: #CBD5E1;
 }
 
 .form-row-two {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 24px 28px;
 }
 
 .quote-form input[type="text"],
@@ -1220,35 +1227,55 @@ textarea {
 .quote-form select,
 .quote-form textarea {
   width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: 1px solid var(--border-dark);
+  min-height: 46px;
+  padding: 10px 2px 12px;
+  border: 0;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.28);
   border-radius: 0;
-  background-color: var(--bg-dark-elevated);
+  background-color: transparent;
   color: var(--ink-on-dark);
-  font-size: 15px;
-  transition: border-color var(--dur-fast) var(--ease-out);
+  caret-color: var(--accent-blue);
+  font-size: 17px;
+  font-weight: 400;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.quote-form select option {
+  background-color: var(--bg-black);
+  color: var(--ink-on-dark);
 }
 
 .quote-form textarea {
-  min-height: 110px;
+  min-height: 96px;
   resize: vertical;
+  line-height: 1.5;
 }
 
 .quote-form input::placeholder,
 .quote-form textarea::placeholder {
-  color: #6E7785;
+  color: #94A3B8;
 }
 
 .quote-form input:focus,
 .quote-form select:focus,
 .quote-form textarea:focus {
   outline: none;
-  border-color: var(--accent-blue);
+  border-bottom-color: var(--accent-blue);
+  box-shadow: 0 1px 0 0 var(--accent-blue);
 }
 
 .quote-form .is-invalid {
-  border-color: #F87171;
+  border-bottom-color: #F87171;
+  box-shadow: 0 1px 0 0 #F87171;
+}
+
+.quote-form .btn-primary {
+  min-height: 58px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .form-feedback {
