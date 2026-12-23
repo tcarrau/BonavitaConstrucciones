@@ -7,20 +7,20 @@
   --bg-black: #0B0D10;
   --bg-dark: #13161B;
   --bg-dark-elevated: #1A1E25;
-  --bg-light: #edf6f9;
-  --bg-offwhite: #edf6f9;
+  --bg-light: #F4F1EC;
+  --bg-offwhite: #ECE7DF;
 
-  --ink-dark: #111315;
-  --ink-secondary: #4B525C;
-  --ink-muted: #5B6370;
-  --ink-on-dark: #edf6f9;
-  --ink-on-dark-muted: #B0B7C3;
+  --ink-dark: #151412;
+  --ink-secondary: #4A4640;
+  --ink-muted: #5F5A52;
+  --ink-on-dark: #F4F1EC;
+  --ink-on-dark-muted: #B8B2A8;
 
   --accent-blue: #2059D6;
   --accent-blue-hover: #1847B3;
 
-  --border-light: #cfe2ea;
-  --border-dark: #252A33;
+  --border-light: #D8D1C5;
+  --border-dark: #282623;
 
   --font-display: 'Newsreader', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -187,7 +187,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: #edf6f9;
+  background-color: #F4F1EC;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-light);
 }
