@@ -239,7 +239,6 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
   const lightboxPrev = document.getElementById('lightbox-prev');
   const lightboxNext = document.getElementById('lightbox-next');
 
-  let currentProject = null;
   let currentImages = [];
   let lightboxSlides = [];
   let lightboxIndex = 0;
@@ -269,7 +268,11 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
                 <span>${project.categoryLabel}</span>
                 <span>${project.projectName}</span>
               </div>
-              <h2 class="folder-location-title">${project.locationTitle}</h2>
+              <h2 class="folder-location-title">
+              <button class="folder-title-btn" type="button" data-open-folder="${project.id}">
+                ${project.locationTitle}
+              </button>
+            </h2>
               <p class="folder-summary">${project.summary}</p>
               <div class="folder-card-footer">
                 <span class="folder-project-subtitle">${project.specTag}</span>
@@ -336,7 +339,6 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
       return;
     }
 
-    currentProject = project;
     lastFolderTriggerEl = document.activeElement;
 
     folderTitleEl.textContent = project.locationTitle;
@@ -374,7 +376,6 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
   }
 
   function closeFolder(updateUrl = false) {
-    currentProject = null;
     folderDetailView.hidden = true;
     portfolioIndexView.hidden = false;
 
