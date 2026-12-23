@@ -1779,9 +1779,15 @@ textarea {
   cursor: pointer;
 }
 
-.modal-close:hover {
-  background-color: var(--accent-blue);
-  border-color: var(--accent-blue);
+.modal-close {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modal-close:hover {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+  }
 }
 
 .lightbox-stage {
@@ -1887,11 +1893,20 @@ textarea {
   background-color: rgba(11, 13, 16, 0.85);
   color: var(--ink-on-dark);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
-.lightbox-nav-btn:hover {
+.lightbox-nav-btn:active {
   background-color: var(--accent-blue);
   border-color: var(--accent-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-nav-btn:hover {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+  }
 }
 
 .lightbox-prev {

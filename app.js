@@ -310,11 +310,20 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
     });
   }
 
+  let lbProgrammaticScroll = false;
+  let lbProgrammaticTimer = null;
+
   function updateLightbox(index, behavior = 'smooth') {
     if (!currentImages.length) return;
     applyLightboxClasses(index);
     const target = lightboxSlides[lightboxIndex];
     if (target && lightboxTrack) {
+      lbProgrammaticScroll = true;
+      window.clearTimeout(lbProgrammaticTimer);
+      lbProgrammaticTimer = window.setTimeout(() => {
+        lbProgrammaticScroll = false;
+      }, behavior === 'instant' ? 80 : 450);
+
       const left = target.offsetLeft - (lightboxTrack.clientWidth - target.clientWidth) / 2;
       lightboxTrack.scrollTo({ left, behavior });
     }
@@ -352,9 +361,10 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
   let lbScrollTimer = null;
   if (lightboxTrack) {
     lightboxTrack.addEventListener('scroll', () => {
-      if (lightbox.hidden || !lightboxSlides.length) return;
+      if (lightbox.hidden || !lightboxSlides.length || lbProgrammaticScroll) return;
       window.clearTimeout(lbScrollTimer);
       lbScrollTimer = window.setTimeout(() => {
+        if (lbProgrammaticScroll) return;
         const trackCenter = lightboxTrack.scrollLeft + lightboxTrack.clientWidth / 2;
         let closestIdx = lightboxIndex;
         let closestDist = Infinity;
@@ -369,7 +379,7 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
         if (closestIdx !== lightboxIndex) {
           applyLightboxClasses(closestIdx);
         }
-      }, 60);
+      }, 90);
     }, { passive: true });
   }
 
