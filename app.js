@@ -19,16 +19,24 @@ const menuToggle = document.querySelector('.menu-toggle');
 const mobileDrawer = document.getElementById('mobile-drawer');
 
 if (menuToggle && mobileDrawer) {
+  mobileDrawer.removeAttribute('hidden');
+  mobileDrawer.setAttribute('aria-hidden', 'true');
+
+  const setMenuOpen = (open) => {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+  };
+
   menuToggle.addEventListener('click', () => {
     const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isExpanded));
-    mobileDrawer.hidden = isExpanded;
+    setMenuOpen(!isExpanded);
   });
 
   mobileDrawer.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      mobileDrawer.hidden = true;
+      setMenuOpen(false);
     });
   });
 }
