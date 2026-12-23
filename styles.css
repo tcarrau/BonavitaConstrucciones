@@ -579,18 +579,21 @@ textarea {
 
 .service-row {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1.15fr) minmax(0, 1.25fr);
-  gap: 20px 32px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+  gap: 16px 36px;
   align-items: baseline;
   padding: 26px 12px;
   border-bottom: 1px solid var(--border-light);
-  transition: background-color var(--dur-fast) var(--ease-out),
-    padding-left var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .service-row:hover {
-  background-color: var(--bg-light);
-  padding-left: 22px;
+  background-color: rgba(11, 13, 16, 0.035);
+}
+
+.service-row:hover .service-name,
+.service-row:hover .service-detail {
+  transform: translateX(10px);
 }
 
 .service-code {
@@ -609,6 +612,7 @@ textarea {
   line-height: 1.18;
   letter-spacing: -0.02em;
   color: var(--ink-dark);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .service-detail {
@@ -616,6 +620,7 @@ textarea {
   font-size: 15px;
   line-height: 1.6;
   color: var(--ink-secondary);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 /* ==========================================================================
@@ -1970,12 +1975,8 @@ textarea {
   }
 
   .service-row {
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: 8px 16px;
-  }
-
-  .service-detail {
-    grid-column: 2;
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .home-folio-lead,
