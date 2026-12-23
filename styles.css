@@ -457,7 +457,7 @@ textarea {
   max-width: 54ch;
   font-size: clamp(16px, 1.25vw, 18px);
   line-height: 1.65;
-  color: #D8DEE9;
+  color: #EAE5DD;
 }
 
 .hero-actions {
@@ -1086,7 +1086,7 @@ textarea {
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 1.8vw, 1.35rem);
   font-weight: 400;
-  color: #E2E8F0;
+  color: #EAE5DD;
 }
 
 .social-strip a.social-handle {
@@ -1168,7 +1168,7 @@ textarea {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8A93A2;
+  color: #A39D93;
 }
 
 .gs-contact-item a,
@@ -1211,7 +1211,7 @@ textarea {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #CBD5E1;
+  color: #D5CFC4;
 }
 
 .form-row-two {
@@ -1254,7 +1254,7 @@ textarea {
 
 .quote-form input::placeholder,
 .quote-form textarea::placeholder {
-  color: #94A3B8;
+  color: #A39D93;
 }
 
 .quote-form input:focus,
@@ -1344,12 +1344,12 @@ textarea {
 
 .footer-col h3 {
   margin: 0 0 16px;
-  font-family: var(--font-display);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8A93A2;
+  color: #A39D93;
 }
 
 .footer-col ul {
@@ -1364,7 +1364,7 @@ textarea {
 .footer-col li,
 .footer-col a {
   font-size: 14px;
-  color: #E2E8F0;
+  color: #EAE5DD;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1380,7 +1380,7 @@ textarea {
   gap: 16px;
   padding-top: 24px;
   font-size: 13px;
-  color: #8A93A2;
+  color: #A39D93;
 }
 
 /* ==========================================================================
@@ -1428,16 +1428,16 @@ textarea {
 }
 
 .filter-btn {
-  min-height: 42px;
+  min-height: 44px;
   padding: 8px 18px;
   border: 1px solid var(--border-light);
   border-radius: 0;
   background-color: var(--bg-light);
   color: var(--ink-secondary);
-  font-family: var(--font-display);
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -1480,7 +1480,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
+  min-height: 44px;
   padding: 8px 16px;
   border: 1px solid var(--border-light);
   background-color: var(--bg-light);
@@ -1663,7 +1663,7 @@ textarea {
 .media-tile-overlay-text {
   position: relative;
   z-index: 1;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
@@ -1725,7 +1725,7 @@ textarea {
 }
 
 .media-tile-video figcaption {
-  color: #CBD5E1;
+  color: #D5CFC4;
   border-top-color: var(--border-dark);
 }
 
@@ -1772,7 +1772,7 @@ textarea {
 .builder-portrait-card strong {
   font-family: var(--font-display);
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .builder-portrait-card span {
@@ -1879,7 +1879,7 @@ textarea {
 
 .lightbox-caption {
   font-size: 14px;
-  color: #E2E8F0;
+  color: #EAE5DD;
 }
 
 .lightbox-actions {
@@ -1892,15 +1892,15 @@ textarea {
   font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: #CBD5E1;
+  color: #D5CFC4;
 }
 
 .modal-close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border-dark);
   background: transparent;
   color: var(--ink-on-dark);
