@@ -317,7 +317,14 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
 
   function openFolder(projectId, updateUrl = false) {
     const project = PROJECTS.find((p) => p.id === projectId);
-    if (!project) return;
+    if (!project) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('obra')) {
+        url.searchParams.delete('obra');
+        window.history.replaceState({}, '', url);
+      }
+      return;
+    }
 
     currentProject = project;
 
@@ -355,9 +362,6 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
   }
 
   function closeFolder(updateUrl = false) {
-    // Pause any playing videos when leaving folder
-    folderMediaGrid.querySelectorAll('video').forEach((video) => video.pause());
-
     currentProject = null;
     folderDetailView.hidden = true;
     portfolioIndexView.hidden = false;

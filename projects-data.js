@@ -71,7 +71,7 @@ window.BONAVITA_PROJECTS = [
     summary:
       'Nave industrial de planta libre con pórticos estructurales de gran escuadría, arriostramientos y montaje mecanizado con grúas.',
     description:
-      'Carpeta completa de montaje industrial: izaje de pórticos con grúas, alineación de cubierta, fachada principal de gran luz y videos de obra en movimiento.',
+      'Carpeta completa de montaje industrial: izaje de pórticos con grúas, alineación de cubierta, fachada principal de gran luz y registro fotográfico de cada etapa.',
     specs: [
       { label: 'Ubicación', value: 'Zona Industrial' },
       { label: 'Obra', value: 'Galpón de gran luz' },
