@@ -127,21 +127,42 @@ if (quoteForm && formFeedback) {
     const ubicacionInput = quoteForm.elements.ubicacion;
     const mensajeInput = quoteForm.elements.mensaje;
 
-    const requiredFields = [nombreInput, mensajeInput];
-    let firstInvalid = null;
+    const missingNombre = !nombreInput.value.trim();
+    const missingMensaje = !mensajeInput.value.trim();
+    nombreInput.classList.toggle('is-invalid', missingNombre);
+    mensajeInput.classList.toggle('is-invalid', missingMensaje);
 
-    requiredFields.forEach((field) => {
-      const isEmpty = !field.value.trim();
-      field.classList.toggle('is-invalid', isEmpty);
-      if (isEmpty && !firstInvalid) {
-        firstInvalid = field;
+    const metrosRaw = metrosInput?.value.trim() || '';
+    let invalidMetros = false;
+    if (metrosRaw) {
+      const metrosVal = Number(metrosRaw);
+      invalidMetros = !Number.isFinite(metrosVal) || metrosVal < 10 || metrosVal > 20000;
+    }
+    if (metrosInput) {
+      metrosInput.classList.toggle('is-invalid', invalidMetros);
+    }
+
+    if (missingNombre || missingMensaje || invalidMetros) {
+      let errorMsg = 'Completá tu nombre y contanos sobre tu proyecto para enviar la consulta.';
+      let firstInvalid = nombreInput;
+
+      if (missingNombre && missingMensaje) {
+        errorMsg = 'Completá tu nombre y contanos sobre tu proyecto para enviar la consulta.';
+        firstInvalid = nombreInput;
+      } else if (missingNombre) {
+        errorMsg = 'Ingresá tu nombre para enviar la consulta.';
+        firstInvalid = nombreInput;
+      } else if (invalidMetros) {
+        errorMsg = 'Ingresá una superficie estimada válida entre 10 y 20.000 m².';
+        firstInvalid = metrosInput;
+      } else if (missingMensaje) {
+        errorMsg = 'Contanos brevemente sobre tu proyecto para enviar la consulta.';
+        firstInvalid = mensajeInput;
       }
-    });
 
-    if (firstInvalid) {
-      formFeedback.textContent = 'Completá tu nombre y contanos sobre tu proyecto para enviar la consulta.';
+      formFeedback.textContent = errorMsg;
       formFeedback.className = 'form-feedback is-error';
-      firstInvalid.focus();
+      firstInvalid?.focus();
       return;
     }
 
