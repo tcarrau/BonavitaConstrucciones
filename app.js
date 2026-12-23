@@ -45,7 +45,6 @@ if (homeProjectsGrid && PROJECTS.length > 0) {
   );
 
   homeProjectsGrid.innerHTML = featuredProjects.map((project, index) => {
-    const number = String(index + 1).padStart(2, '0');
     const href = `portafolio.html?obra=${encodeURIComponent(project.id)}`;
     const mediaCount = countMedia(project);
     const reverseClass = index % 2 === 1 ? 'is-reversed' : '';
@@ -59,10 +58,6 @@ if (homeProjectsGrid && PROJECTS.length > 0) {
           </span>
         </a>
         <div class="home-folio-info">
-          <div class="home-folio-top">
-            <span class="home-folio-num">${number}</span>
-            <span class="home-folio-cat">${project.categoryLabel} / ${project.projectName}</span>
-          </div>
           <h3 class="home-folio-title">
             <a href="${href}">${project.locationTitle}</a>
           </h3>
