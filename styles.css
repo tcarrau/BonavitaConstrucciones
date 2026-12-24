@@ -467,6 +467,107 @@ textarea {
   gap: 14px;
 }
 
+.hero-metrics {
+  display: none;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 12px;
+  margin: 32px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(244, 241, 236, 0.24);
+}
+
+.hero-metric {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+.hero-metric dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 5.4vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-on-dark);
+  white-space: nowrap;
+}
+
+.hero-metric dd small {
+  font-size: 0.48em;
+  font-weight: 600;
+  margin-left: 3px;
+  color: var(--accent-blue-on-dark);
+}
+
+.hero-metric dt {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: #D5CFC4;
+}
+
+.identity-compact {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 48px);
+  margin-bottom: clamp(48px, 6vw, 84px);
+}
+
+.identity-compact .identity-header {
+  margin-bottom: 0;
+}
+
+.identity-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.identity-note {
+  display: none;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 767px) {
+  .hero-cover-content {
+    padding-top: 48px;
+    padding-bottom: 36px;
+  }
+
+  .hero-metrics {
+    display: grid;
+  }
+
+  .identity-section {
+    padding-block: 56px;
+  }
+
+  .identity-compact {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 0;
+  }
+
+  .identity-note {
+    display: block;
+  }
+
+  .identity-section .identity-columns {
+    display: none;
+  }
+}
+
 /* ==========================================================================
    Section 2: Nuestra Identidad — Composición estructural asimétrica
    ========================================================================== */
