@@ -1121,6 +1121,33 @@ textarea {
   padding-bottom: 2px;
 }
 
+.social-strip-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink-on-dark);
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.social-icon-link:hover {
+  color: var(--accent-blue-on-dark);
+}
+
+.footer-social-link {
+  justify-content: flex-start;
+  min-width: auto;
+  padding-right: 12px;
+}
+
 /* ==========================================================================
    Section 7: GET STARTED / Empecemos tu obra (Construct Miami dark split)
    El teléfono vive aquí y en el footer, NO en el header.
@@ -2023,9 +2050,26 @@ textarea {
   }
 }
 
+.reveal-ready .reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+}
+
+.reveal-ready .reveal-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal-ready .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .hero-cover-copy,

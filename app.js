@@ -76,16 +76,12 @@ if (homeProjectsGrid && PROJECTS.length > 0) {
 
   homeProjectsGrid.innerHTML = featuredProjects.map((project, index) => {
     const href = `portafolio.html?obra=${encodeURIComponent(project.id)}`;
-    const mediaCount = countMedia(project);
     const reverseClass = index % 2 === 1 ? 'is-reversed' : '';
 
     return `
       <article class="home-folio-lead ${reverseClass}">
         <a class="home-folio-media" href="${href}" aria-label="Abrir carpeta de ${project.locationTitle}">
           <img src="${project.cover}" alt="${project.coverAlt}" loading="lazy">
-          <span class="home-folio-blur-bar" aria-hidden="true">
-            <span>${mediaCount}</span>
-          </span>
         </a>
         <div class="home-folio-info">
           <h3 class="home-folio-title">
@@ -261,7 +257,6 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
               aria-label="Abrir carpeta de ${project.locationTitle}"
             >
               <img src="${project.cover}" alt="${project.coverAlt}" loading="lazy">
-              <span class="folder-media-badge">${countMedia(project)}</span>
             </button>
             <div class="folder-card-body">
               <div class="folder-meta">
@@ -551,3 +546,62 @@ if (portfolioIndexView && folderDetailView && foldersGrid) {
     openFolder(initialObra, false);
   }
 }
+
+/* ==========================================================================
+   5. Subtle Scroll Reveal (Gentle fade + lift as you scroll)
+   ========================================================================== */
+
+(function initScrollReveal() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  const selectors = [
+    '.identity-header',
+    '.identity-side',
+    '.identity-pillar',
+    '.services-header',
+    '.service-row',
+    '.section-header',
+    '.home-folio-info',
+    '.social-strip-inner',
+    '.get-started-grid > div',
+    '.about-hero-copy',
+    '.builder-copy',
+    '.value-card',
+    '.portfolio-hero-copy'
+  ];
+
+  const targets = Array.from(document.querySelectorAll(selectors.join(', ')));
+  if (!targets.length) return;
+
+  document.documentElement.classList.add('reveal-ready');
+
+  targets.forEach((el) => {
+    el.classList.add('reveal-item');
+    const parent = el.parentElement;
+    if (parent && (el.classList.contains('identity-pillar') || el.classList.contains('service-row') || el.classList.contains('value-card'))) {
+      const siblings = Array.from(parent.children).filter((child) => child.matches(el.tagName));
+      const idx = siblings.indexOf(el);
+      if (idx > 0) {
+        el.style.transitionDelay = `${Math.min(idx * 75, 240)}ms`;
+      }
+    }
+  });
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.04,
+      rootMargin: '0px 0px -3.5% 0px'
+    }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+})();
